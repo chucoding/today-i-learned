@@ -60,6 +60,10 @@
   3. codemod로 기존 사용처를 새 API로 변환
   4. 남은 사용처 수를 세어 추적
   5. 0이 되면 메이저 릴리스에서 옛 API 제거
+
+> 💡 deprecated란?
+> 아직 동작하지만 이후 메이저 릴리스에서 지울 수 있으니 새로 쓰지 말라고 표시한 API 상태.
+
 - `@deprecated`는 에디터가 취소선으로 표시
   - [TypeScript JSDoc 문서](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html#deprecated): 자동완성 목록과 진단에 드러나고 VS Code는 보통 취소선으로 보여 줌.
 - 제거 전에 deprecated 상태의 마이너 릴리스를 한 번 이상 둠
