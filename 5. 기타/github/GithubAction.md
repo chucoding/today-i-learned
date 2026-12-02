@@ -78,11 +78,8 @@
 
 ```yaml
 jobs:
-  prepare: ...
-  checks:            # lint, typecheck, build
-    needs: prepare
-  test:
-    needs: prepare
+  checks: ...        # 체크아웃, 설치, lint, typecheck, build
+  test: ...          # 체크아웃, 설치, test
   gate:              # 결과를 모으는 판정 잡
     needs: [checks, test]
     if: ${{ !cancelled() }}
