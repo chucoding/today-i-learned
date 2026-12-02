@@ -1,6 +1,32 @@
 # 패키지 매니저
 프로젝트의 종속성을 관리하는 도구
 
+## 목차
+
+- [npm](#npm)
+  - [장점](#장점)
+  - [단점](#단점)
+- [Yarn Classic(1.x)](#yarn-classic1x)
+  - [장점](#장점-1)
+  - [단점](#단점-1)
+- [Yarn Berry](#yarn-berry)
+  - [PnP 구조](#pnp-구조)
+  - [장점](#장점-2)
+  - [단점](#단점-2)
+- [pnpm](#pnpm)
+  - [저장 방식](#저장-방식)
+  - [의존성 격리](#의존성-격리)
+  - [장점](#장점-3)
+  - [단점](#단점-3)
+- [Bun](#bun)
+  - [장점](#장점-4)
+  - [단점](#단점-4)
+- [📊 비교 요약](#-비교-요약)
+- [유령 의존성](#유령-의존성)
+  - [문제가 되는 이유](#문제가-되는-이유)
+  - [매니저별 차단 방식](#매니저별-차단-방식)
+- [참고자료](#참고자료)
+
 ## npm
 2010년에 등장한 Node.js의 기본 패키지 매니저
 ```shell
@@ -34,8 +60,20 @@ yarn add <package-name>
 
 ## Yarn Berry
 
+### PnP 구조
+- `node_modules`를 만들지 않고 로더 파일 `.pnp.cjs` 하나를 생성. 패키지 이름과 위치를 이 파일이 알려 줌
+  - [Yarn PnP](https://yarnpkg.com/features/pnp): 일반적인 `node_modules` 폴더 대신 Node.js 로더 파일 하나를 생성.
+- 패키지는 zip 파일로 캐시에 저장
+  - 기본은 전역 캐시(`enableGlobalCache: true`). `false`로 두면 프로젝트 안 `.yarn/cache`에 저장
+- Zero-Install: 프로젝트 안 캐시와 `.pnp.cjs`를 커밋해 클론 직후 설치 없이 실행
+  - [Yarn Caching](https://yarnpkg.com/features/caching): 네이티브 의존성을 추가하거나 뺄 때는 여전히 `yarn install` 필요.
+- 맞지 않을 때 보완
+  - 에디터: TypeScript가 zip 안 패키지를 읽도록 SDK 설정. `yarn dlx @yarnpkg/sdks vscode`
+  - 의존성 선언을 빠뜨린 라이브러리: `.yarnrc.yml`의 `packageExtensions`로 선언 보충
+  - 그래도 안 되면 `nodeLinker: node-modules`로 일반 `node_modules` 구조 사용
+
 ### 장점
-PnP(Plug'n'Play) 모드 사용시 `node_modules` 대신 `.yarn/cache`에 ZipFS 방식으로 패키지를 압축하여 저장하기에 패키지 설치 시간을 줄일 수 있음.
+PnP(Plug'n'Play) 모드 사용시 `node_modules` 대신 zip 캐시와 `.pnp.cjs`로 패키지를 찾기에 패키지 설치 시간을 줄일 수 있음.
 
 ### 단점
 - 일부 도구(경로를 직접 더미 탐색하는 툴)와 호환성이 떨어질 수 있어 설정 필요.
@@ -108,9 +146,40 @@ node_modules/
 | 설정 난이도    | 낮음          | 낮음                 | **높음(PnP/플러그인)**  | 낮음               |
 | 모노레포 친화성  | 보통          | 보통                 | 좋음                | **매우 좋음**        |
 
-# 참고자료
+## 유령 의존성
+
+> 💡 유령 의존성(phantom dependency)이란?
+> `package.json`에 선언하지 않았는데 import되는 패키지. npm과 Yarn Classic이 의존성의 의존성까지 `node_modules` 최상위로 끌어올려(hoisting) 생김.
+
+### 문제가 되는 이유
+- 내 코드는 그대로인데, 그 패키지를 끌고 온 라이브러리가 버전을 바꾸거나 빼면 깨짐
+- 모노레포에서는 다른 패키지 덕분에 우연히 되다가 따로 배포하거나 설치 순서가 바뀌면 깨짐
+- 실제로 쓰는 패키지가 선언에 없어 업데이트와 보안 점검 대상에서 빠짐
+
+### 매니저별 차단 방식
+
+| 방식 | 매니저 | 최상위에 보이는 것 | 겪는 문제 |
+| --- | --- | --- | --- |
+| 끌어올리기 | npm, Yarn Classic | 의존성의 의존성까지 | 유령 의존성 |
+| 링크 | pnpm | 직접 선언한 의존성만. 실제 파일은 `.pnpm` 아래에 있고 링크로 연결 | 링크를 따라가는 도구와 아닌 도구가 섞이면 같은 파일이 실제 경로와 링크 경로로 두 번 잡힘 |
+| PnP | Yarn Berry | `node_modules` 자체가 없음. `.pnp.cjs`가 선언된 의존성만 찾아 줌 | `node_modules`를 직접 읽는 도구가 깨짐. 위 [PnP 구조](#pnp-구조)의 보완 필요 |
+
+- [pnpm Motivation](https://pnpm.io/motivation): 프로젝트의 직접 의존성만 심볼릭 링크로 모듈 디렉터리 최상위에 둠.
+
+> "pnpm uses symlinks to add only the direct dependencies of the project into the root of the modules directory."
+>
+> 출처: [Motivation | pnpm](https://pnpm.io/motivation)
+
+- pnpm도 끌어올린 구조가 필요하면 `nodeLinker: hoisted`로 바꿀 수 있음. Yarn의 `node-modules`와 값 이름이 다름
+
+## 참고자료
 | TITLE | URL |
 |---|---|
-| 성능 벤치마크 사이트 | https://pnpm.io/benchmarks |
-| npm vs yarn | https://velog.io/@jma1020/npm-yarn-%EB%AC%B4%EC%97%87%EC%9D%B4%EA%B3%A0-%EC%96%B4%EB%96%A4-%EC%B0%A8%EC%9D%B4 |
-| yarn vs pnpm | https://engineering.ab180.co/stories/yarn-to-pnpm |
+| 성능 벤치마크 사이트 | [https://pnpm.io/benchmarks](https://pnpm.io/benchmarks) |
+| npm vs yarn | [https://velog.io/@jma1020/npm-yarn-%EB%AC%B4%EC%97%87%EC%9D%B4%EA%B3%A0-%EC%96%B4%EB%96%A4-%EC%B0%A8%EC%9D%B4](https://velog.io/@jma1020/npm-yarn-%EB%AC%B4%EC%97%87%EC%9D%B4%EA%B3%A0-%EC%96%B4%EB%96%A4-%EC%B0%A8%EC%9D%B4) |
+| yarn vs pnpm | [https://engineering.ab180.co/stories/yarn-to-pnpm](https://engineering.ab180.co/stories/yarn-to-pnpm) |
+| PnP가 node_modules 대신 만드는 로더 파일 | [https://yarnpkg.com/features/pnp](https://yarnpkg.com/features/pnp) |
+| Yarn 캐시 위치와 Zero-Install 조건 | [https://yarnpkg.com/features/caching](https://yarnpkg.com/features/caching) |
+| PnP용 에디터 SDK | [https://yarnpkg.com/getting-started/editor-sdks](https://yarnpkg.com/getting-started/editor-sdks) |
+| packageExtensions, nodeLinker 설정 | [https://yarnpkg.com/configuration/yarnrc](https://yarnpkg.com/configuration/yarnrc) |
+| pnpm이 직접 의존성만 최상위에 두는 방식과 hoisted 링커 | [https://pnpm.io/motivation](https://pnpm.io/motivation) |
