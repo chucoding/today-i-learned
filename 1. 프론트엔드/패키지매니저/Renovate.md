@@ -31,7 +31,8 @@
 >
 > 출처: [Installing & Onboarding - Mend Renovate CLI Docs](https://docs.renovatebot.com/getting-started/installing-onboarding/)
 
-- Dependency Dashboard: 대기 중인 업데이트와 상태를 이슈 하나에 모아 보여 주는 기능. 기본으로 켜짐
+- Dependency Dashboard: 대기 중인 업데이트와 상태를 이슈 하나에 모아 보여 주는 기능
+  - 옵션 자체 기본값은 꺼짐(`dependencyDashboard.enabled: false`). `config:recommended`를 상속하면 켜짐
 
 ### 설정 파일
 
@@ -51,8 +52,10 @@
 
 ### 보안 업데이트
 
-- `vulnerabilityAlerts`: GitHub 보안 알림을 읽어 취약 버전을 고치는 PR 생성. GitHub 전용
-- 저장소에서 Dependency graph와 Dependabot alerts를 켜야 동작
+- GitHub 보안 알림을 읽어 취약 버전을 고치는 PR 생성. GitHub 전용
+- 저장소에서 Dependency graph와 Dependabot alerts를 켜면 별도 설정 없이 동작
+  - 앱으로 실행하면 앱에 Dependabot alerts 읽기 권한도 필요
+- `vulnerabilityAlerts`: 보안 PR에만 덧씌울 설정(그룹 이름, 라벨 등)을 담는 객체
 
 > "For this to work, you must enable the Dependency graph, and Dependabot alerts."
 >
@@ -90,8 +93,8 @@
 | --- | --- | --- |
 | 설치 | 앱 설치나 셀프호스팅 필요 | GitHub에 내장 |
 | 설정 파일 | 저장소 루트 `renovate.json` | `.github` 디렉터리의 `dependabot.yml` |
-| 그룹 | 커뮤니티 그룹 프리셋을 기본 제공 | 기본은 의존성마다 PR 하나. `groups` 규칙을 직접 정의해야 묶임 |
-| 대시보드 | Dependency Dashboard 기본 제공 | 없음 |
+| 그룹 | 커뮤니티 그룹 프리셋 제공(`config:recommended`에 포함) | 기본은 의존성마다 PR 하나. `groups` 규칙을 직접 정의해야 묶임 |
+| 대시보드 | Dependency Dashboard(`config:recommended`에 포함) | 없음 |
 | 플랫폼 | GitHub, GitLab, Bitbucket, Azure 등 | 공식 Dependabot은 GitHub |
 | `.nvmrc` | `nvm` 매니저로 갱신 | 지원 생태계 표에 항목 없음 |
 
@@ -115,7 +118,7 @@
 
 ### 함께 쓰는 방법
 
-- Dependabot alerts는 켬. Renovate `vulnerabilityAlerts`가 이 알림을 입력으로 씀
+- Dependabot alerts는 켬. Renovate의 보안 업데이트가 이 알림을 입력으로 씀
 - Dependabot security updates는 끔. 켜 두면 같은 취약점에 Renovate와 Dependabot이 각각 PR을 엶
 - Dependabot version updates(`dependabot.yml`)는 두지 않음. 일반 업데이트는 Renovate가 맡음
 
