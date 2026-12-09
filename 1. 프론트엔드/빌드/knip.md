@@ -22,7 +22,7 @@
   - [Why use Knip?](https://knip.dev/explanations/why-use-knip): 린터를 대신하지 않고 ESLint나 Biome 옆에 함께 쓰는 도구.
 
 > 💡 진입점이란?
-> 그래프 탐색을 시작하는 파일. 기본으로 `index`, `main`, `cli` 이름의 파일(`src/` 아래 포함), `package.json`의 `main`, `bin`, `exports`가 가리키는 파일, `scripts`에서 실행하는 파일.
+> 그래프 탐색을 시작하는 파일. [기본으로](https://knip.dev/explanations/entry-files) `index`, `main`, `cli` 이름의 파일(`src/` 아래 포함), `package.json`의 `main`, `bin`, `exports`가 가리키는 파일, `scripts`에서 실행하는 파일.
 
 ## 찾는 것
 
@@ -38,14 +38,15 @@
 
 ## 설정
 
-- 설정 파일은 `knip.json`. `knip.ts`, `package.json`의 `knip` 속성도 가능
+- [설정 파일](https://knip.dev/overview/configuration)은 `knip.json`. `knip.ts`, `package.json`의 `knip` 속성도 가능
 - import로 닿지 않지만 실제로 쓰는 파일(HTML `<script src>`로 읽는 스크립트 등)은 쓰지 않는 파일로 잘못 보고됨
   - [Resolve reported issues](https://knip.dev/guides/handling-issues): 보통 그 파일을 `entry`에 추가하는 것이 권장 해결책.
-- `package.json`의 `scripts`도 파싱해 진입점과 의존성을 찾으므로 스크립트에서만 쓰는 패키지도 대개 사용 중으로 판정
+- `package.json`의 `scripts`도 [파싱해](https://knip.dev/explanations/entry-files) 진입점과 의존성을 찾으므로 스크립트에서만 쓰는 패키지도 대개 사용 중으로 판정
 - `ignore*` 옵션은 마지막 수단. [숨긴 것이지 해결한 것이 아님](https://knip.dev/guides/handling-issues)
-  - `ignoreFiles`: 맞는 파일의 Unused files 이슈만 숨김
-  - `ignore`: 맞는 파일의 모든 이슈를 숨김. 공식 문서가 피하라고 함
-  - `ignoreDependencies`: 보고에서 뺄 패키지 이름 목록
+  - [옵션별 범위](https://knip.dev/reference/configuration)
+    - `ignoreFiles`: 맞는 파일의 Unused files 이슈만 숨김
+    - `ignore`: 맞는 파일의 모든 이슈를 숨김. 공식 문서가 피하라고 함
+    - `ignoreDependencies`: 보고에서 뺄 패키지 이름 목록
 
 ## CI에서 강제
 
