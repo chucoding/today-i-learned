@@ -29,13 +29,13 @@ Datadog RUM Browser SDK 설치 방식
   - 이 모듈을 본체와 한 파일에 합치는 옵션 요청 이슈는 열린 상태. 코드 분할을 못 쓰는 환경에는 CDN 설치나 v5 유지를 권고
 - 청크 파일 이름. 원문 이름은 `recorder`
   - v6: `recorder-<해시>-datadog-rum.js`
-  - v7: `datadog-rum-recorder.js`처럼 `datadog` 접두. 옛 이름에 맞춘 CSP나 캐시 규칙은 갱신 필요
+  - v7: `datadog-rum-recorder.js`처럼 `datadog` 접두. 옛 이름에 맞춘 [CSP](../HTML/CSP.md)나 캐시 규칙은 갱신 필요
 
 ## 설치 방식 비교
 
 | 항목 | npm + 번들러 | CDN |
 | --- | --- | --- |
-| 싣는 대상 | `@datadog/browser-rum` 패키지 | `https://www.datadoghq-browser-agent.com/<사이트>/v<메이저>/datadog-rum.js` |
+| 싣는 대상 | `@datadog/browser-rum` 패키지 | `https://www.datadoghq-browser-agent.com/<사이트>/v<메이저>/datadog-rum.js`. `<사이트>`는 Datadog 사이트 식별자(예: `us1`) |
 | 세션 리플레이 청크 관리 | 번들러가 만들어 빌드 산출물에 포함 | Datadog이 함께 호스팅. SDK가 필요할 때 추가 청크를 받음 |
 | 버전 | lockfile로 정확한 버전 고정 | 주소에 메이저 버전만 지정. 그 메이저 안의 새 버전이 자동 반영 |
 | CSP `script-src` | `'self'` 유지 | CDN 오리진 추가. 스크립트 태그에 [`crossorigin` 속성](https://docs.datadoghq.com/real_user_monitoring/guide/browser-sdk-upgrade/) |
@@ -47,7 +47,6 @@ Datadog RUM Browser SDK 설치 방식
   - async: 페이지 성능 우선. 초기화 전에 생긴 에러, 리소스, 사용자 동작은 놓칠 수 있음.
   - sync: 이벤트 수집 우선. 페이지 로드 성능에 영향
 - 세션 리플레이 압축 Worker는 두 방식 모두 [페이지와 같은 오리진 필요](https://docs.datadoghq.com/integrations/content_security_policy_logs/). CDN 설치여도 CDN에서 받을 수 없어 `worker-src blob:`을 열거나 Worker 파일을 같은 오리진에 두고 `workerUrl`로 지정
-- CSP 지시어 자체는 [CSP.md](../HTML/CSP.md) 참고
 
 ## 참고자료
 
