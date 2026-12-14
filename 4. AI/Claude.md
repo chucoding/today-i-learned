@@ -85,7 +85,7 @@ Claude가 실제 코드베이스를 읽고 편집할 때 가장 중요한 습관
 
 > 💡 자동 압축(autocompact)이란?
 >
-> 컨텍스트가 압축 창에 가까워지면 Claude Code가 대화 기록을 구조화된 요약으로 바꾸는 기능. 압축 창(auto-compact window)은 압축 전까지 컨텍스트가 찰 수 있는 크기. 긴 대화가 세션을 끝내지 않게 하는 장치.
+> 컨텍스트가 압축 창에 가까워지면 Claude Code가 대화 기록을 구조화된 요약으로 바꾸는 기능. 압축 창(auto-compact window)은 압축 시점을 정하는 기준 크기. 긴 대화가 세션을 끝내지 않게 하는 장치.
 
 ### 발동 시점
 
@@ -96,8 +96,8 @@ Claude가 실제 코드베이스를 읽고 편집할 때 가장 중요한 습관
 | 그 밖의 모델 | 모델 컨텍스트 한도 |
 
 - 1M 모델이라도 1M까지 다 쓰고 압축하지 않음.
-  - `/autocompact 1M`으로 바꾸면 약 967K에서 압축
-  - 기본값을 400K로 둔 이유는 비용. 일찍 압축할수록 이후 요청이 작아짐.
+  - `/autocompact 1M`으로 바꾸면 [약 967K에서 압축](https://code.claude.com/docs/en/model-config)
+  - [기본값을 400K로 둔 이유는 비용](https://code.claude.com/docs/en/model-config). 일찍 압축할수록 이후 요청이 작아짐.
 
 > "On `auto` at 400K, compaction runs at about 367K tokens."
 >
