@@ -1,6 +1,20 @@
 # IDE
 코딩 도구 정리
 
+## 목차
+- [Context Engineering](#context-engineering)
+  - [IDE Indexing 방식 (구 Cursor)](#ide-indexing-방식-구-cursor)
+  - [Aider 방식](#aider-방식)
+  - [Devin 방식](#devin-방식)
+  - [Hybrid 방식](#hybrid-방식)
+- 하위 문서
+  - [ClaudeCode](ClaudeCode.md)
+  - [OpenCode](OpenCode.md)
+  - [Orca](Orca.md)
+  - [cursor](cursor/README.md)
+    - [prompting](cursor/prompting.md)
+  - [에이전트 설정](에이전트%20설정.md)
+
 ## Context Engineering
 
 | 툴      | 철학              |
