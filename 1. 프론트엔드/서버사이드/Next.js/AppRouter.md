@@ -559,7 +559,7 @@ export function LikeButton({ productId, liked }: { productId: string; liked: boo
 
 ```ts
 // app/get-query-client.ts
-import { QueryClient, isServer } from '@tanstack/react-query';
+import { QueryClient, environmentManager } from '@tanstack/react-query';
 
 function makeQueryClient() {
   return new QueryClient({
@@ -574,7 +574,7 @@ let browserQueryClient: QueryClient | undefined;
 
 /** 서버는 요청마다 새 인스턴스, 브라우저는 싱글턴 반환 */
 export function getQueryClient() {
-  if (isServer) return makeQueryClient();
+  if (environmentManager.isServer()) return makeQueryClient();
   browserQueryClient ??= makeQueryClient();
   return browserQueryClient;
 }
@@ -617,6 +617,7 @@ export default async function ProductsPage({ searchParams }) {
 
 - `QueryClient`를 모듈 최상단에서 `new`로 만들면 **서버에서 요청 간 캐시가 공유되어 다른 사용자 데이터가 섞임**
 - `staleTime: 0`이면 hydration 직후 곧바로 refetch가 발생해 SSR 이점이 사라짐
+- `queryClient.query`는 v5.102부터 사용 가능. 그 전 버전은 [query](../../TanStackQuery/useQueryClient.md#query) 참고
 - 서버의 `query`와 클라이언트의 `useQuery`가 **같은 키**를 써야 hydration이 맞물림
 - `getProducts`는 `server-only` 모듈이라 키만 공유. 클라이언트의 `queryFn`은 `/api/products`를 호출
 

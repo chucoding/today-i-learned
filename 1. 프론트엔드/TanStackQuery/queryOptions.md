@@ -11,6 +11,8 @@
 `queryKey`와 `queryFn`을 한 객체로 묶어 여러 곳에서 재사용하게 하는 v5 헬퍼. 런타임에는 받은 객체를 그대로 반환하고, 타입 추론만 더함.
 
 ```ts
+import { noop, queryOptions, useQuery } from '@tanstack/react-query'
+
 // features/user/queries.ts ('use client' 없음)
 export const userQueries = {
   all: () => ['users'],
