@@ -1,5 +1,15 @@
 # refetch
 
+- [문제](#문제)
+- [원칙](#원칙)
+- [검색 영역과 목록이 다른 컴포넌트일 때](#검색-영역과-목록이-다른-컴포넌트일-때)
+- [refetch vs invalidateQueries](#refetch-vs-invalidatequeries)
+- [refetch vs resetQueries](#refetch-vs-resetqueries)
+- [초기화 버튼](#초기화-버튼)
+- [staleTime 은 어떻게 두나](#staletime-은-어떻게-두나)
+- [UX 관점](#ux-관점)
+- [참고](#참고)
+
 > TanStack Query 공식 FAQ: [React Query FAQs](https://tkdodo.eu/blog/react-query-fa-qs) / [Query Invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation)
 
 조회 버튼이 있는 목록 화면에서, **같은 조건으로 다시 눌렀을 때 아무 일도 일어나지 않는 문제**를 해결하는 방법
@@ -111,6 +121,40 @@ const SearchBox = () => {
 
 `refetch`에는 파라미터를 넘길 수 없다는 제약도 있다. 조건은 키로 두고, `refetch`는 같은 조건 재조회에만 쓰는 게 맞다.
 
+## refetch vs resetQueries
+
+| | `refetch` | `resetQueries` |
+| --- | --- | --- |
+| 기존 데이터 | 새 응답 전까지 유지 | 즉시 비움(`initialData` 옵션이 있으면 그 값) |
+| 다시 받는 동안 상태 | `isFetching` | `isPending` + `isFetching` |
+| 쓰는 때 | 같은 조건으로 최신 데이터 다시 받기 | 이전 데이터가 잠깐이라도 보이면 안 될 때 |
+
+- 요청 횟수와 속도는 같음
+- `enabled: false`인 쿼리
+  - `refetch()`: `enabled`를 무시하고 요청함
+  - `resetQueries`: 비활성 쿼리라 요청하지 않지만 데이터는 비움
+- 로딩 표시는 화면이 보는 상태값에 따름. `isFetching` 기준이면 `refetch`로도 로딩 표시됨
+  - `isPending`: 데이터 없음. 첫 로드 판정용
+  - `isFetching`: 요청 실행 중. 데이터를 둔 채 재조회 표시용
+
+## 초기화 버튼
+
+- 조건을 기본값으로 되돌리면 쿼리 키가 바뀌어 자동 조회
+- 이미 기본값이라 키가 같으면 요청 없음
+  - 정책상 그래도 새로고침이 필요하면 조건이 그대로일 때만 `refetch()`
+  - `refetch()`는 `enabled: false`를 무시하므로 조회 조건이 없을 때는 호출 전에 직접 막음
+
+```ts
+const handleReset = () => {
+  form.reset(DEFAULT_VALUES)
+
+  // applyFilters: 조건이 실제로 바뀌었는지 반환
+  if (!applyFilters(DEFAULT_VALUES)) {
+    void refetch()
+  }
+}
+```
+
 ## staleTime 은 어떻게 두나
 
 기본값은 `0`이다. 0이라고 캐시를 안 쓰는 게 아니라 **캐시를 먼저 보여주고 뒤에서 확인**한다(stale-while-revalidate). 캐시 보관 기간은 `gcTime`(기본 5분)이 담당한다.
@@ -143,3 +187,4 @@ const SearchBox = () => {
 - [Render Optimizations | TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations)
 - [Important Defaults | TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)
 - [Visibility of System Status — NN/g](https://www.nngroup.com/articles/visibility-system-status/)
+- [isPending과 isFetching의 용도 | TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/background-fetching-indicators)

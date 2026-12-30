@@ -1,4 +1,12 @@
 # TanStack Query
+
+- [useQuery](./useQuery.md)
+- [useMutation](./useMutation.md)
+- [useQueryClient](./useQueryClient.md)
+- [queryOptions](./queryOptions.md)
+- [refetch](./refetch.md)
+- [staleTime](./staleTime.md)
+
 SNS, 코인, 주식 등 실시간 데이터를 계속 가져와야하는 사이트들이 쓰면 좋음.
 
 ## 장점
