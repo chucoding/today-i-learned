@@ -11,7 +11,7 @@ Firestore와 Cloud Storage의 보안 규칙을 점검하는 Firebase 공식 스�
 - [참고자료](#참고자료)
 
 > 💡 Firebase 보안 규칙이란?
-> 클라이언트가 서버를 거치지 않고 DB에 바로 접근하므로, 누가 어떤 데이터를 읽고 쓸 수 있는지 DB 앞에서 정하는 규칙.
+> 클라이언트가 서버를 거치지 않고 DB(Firestore)와 파일 저장소(Cloud Storage)에 바로 접근하므로, 누가 어떤 데이터와 파일을 읽고 쓸 수 있는지 그 앞에서 정하는 규칙.
 
 ## 왜 쓰는가
 
@@ -32,12 +32,14 @@ flowchart TD
     B --> D[role 같은 권한 값을<br/>사용자가 직접 넣을 수 있는가?]
     B --> E[남의 문서를<br/>수정할 수 있는가?]
     B --> F[타입과 크기 제한이<br/>빠졌는가?]
-    C --> G[1~5점으로 채점]
+    C --> G[규칙 전체를 1~5점으로 채점]
     D --> G
     E --> G
     F --> G
     G --> H[문제별 심각도와 수정 방법 보고]
 ```
+
+점수는 문제마다가 아니라 규칙 전체에 하나만 매기고, 낮을수록 위험
 
 | 점수 | 의미 |
 | --- | --- |
@@ -50,7 +52,7 @@ flowchart TD
 ## 설치
 
 ```bash
-npx skills add firebase/skills --skill firebase-security-rules-auditor
+npx skills add firebase/agent-skills --skill firebase-security-rules-auditor
 ```
 
 ## 참고자료
