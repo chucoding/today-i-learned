@@ -35,11 +35,10 @@
 
 - 응답 전에 캐시를 먼저 바꿔 즉시 반영하는 방식. 성공 후 처리가 아니라 요청 전 처리
 - 좋아요, 토글처럼 즉각 반응이 중요할 때만 사용. 모든 뮤테이션에 필요하지 않음
-- `cancelQueries`: 진행 중인 재조회 취소. 늦게 온 응답이 낙관적 데이터를 덮어쓰는 것 방지
 
-1. `onMutate`: `cancelQueries` → 현재 값 저장 → `setQueryData`로 예상 값 기록 → 저장 값 반환
-2. `onError`: 저장 값으로 롤백
-3. `onSettled`: `invalidateQueries`로 서버와 다시 맞춤
+1. `onMutate`에서 [`cancelQueries`](./useQueryClient.md#cancelqueries) → 현재 값 저장 → `setQueryData`로 예상 값 기록 → 저장 값 반환
+2. `onError`에서 저장 값으로 롤백
+3. `onSettled`에서 `invalidateQueries`로 서버와 다시 맞춤
 
 ```ts
 useMutation({
@@ -62,11 +61,11 @@ useMutation({
 
 ## 삭제 뮤테이션
 
-- 콜백 순서: 훅 정의의 `onSuccess` → `mutate(vars, { onSuccess })`
+- 훅 정의의 `onSuccess`가 `mutate(vars, { onSuccess })`보다 먼저 실행
   - 훅이 캐시를 만지는 시점에는 지운 항목의 상세가 아직 마운트 상태
   - 상세를 `invalidateQueries`하면 바로 재조회해 404
   - `removeQueries`해도 화면을 떠나기 전 리렌더가 끼면 재조회해 404. 배칭 타이밍에 따라 갈림
-- 권장: 훅은 목록만 무효화, 지운 상세는 그대로 둠
+- 훅은 목록만 무효화하고 지운 상세는 그대로 두는 방식 권장
   - 화면의 이동, 패널 닫기, 선택 해제가 구독을 끊음
   - 남은 캐시는 `gcTime` 뒤 자동 정리
   - 삭제 뮤테이션에서는 무효화 Promise를 반환하지 않음. 반환하면 목록 재조회가 끝날 때까지 `mutate` 콜백의 이동이 밀림

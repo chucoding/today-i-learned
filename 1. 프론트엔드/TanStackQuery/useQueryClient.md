@@ -10,7 +10,7 @@
 - [resetQueries](#resetqueries)
 - [removeQueries](#removequeries)
 - [clear](#clear)
-- [prefetchQuery](#prefetchquery)
+- [query](#query)
 - [참고자료](#참고자료)
 
 ## 함수 고르기
@@ -24,9 +24,10 @@
 | 이전 데이터를 비우고 다시 받기 | `resetQueries` | 활성 쿼리만 |
 | 안 쓰는 캐시 지우기 | `removeQueries` | 없음 |
 | 로그아웃, 사용자 전환 때 전부 비우기 | `clear` | 없음 |
-| 다음 화면 데이터 미리 받기 | `prefetchQuery` | 캐시가 없거나 stale일 때 |
+| 다음 화면 데이터 미리 받기 | `query` | 캐시가 없거나 stale일 때 |
 
-- 활성 쿼리는 지금 화면에서 `useQuery`로 구독 중인 쿼리
+- 활성 쿼리는 화면의 `useQuery`가 구독 중인 쿼리. `enabled: false`인 구독만 있으면 비활성
+- 예제의 `postQueries`는 [`queryOptions`](./queryOptions.md)로 키와 조회 함수를 묶은 객체
 
 ## invalidateQueries
 
@@ -105,19 +106,28 @@ await queryClient.cancelQueries({ queryKey: postQueries.detail(id).queryKey })
 - 쿼리 캐시와 뮤테이션 캐시를 전부 비움
 - 쓰는 때
   - 로그아웃, 사용자 전환
+- 화면에 알리지 않아, 떠 있는 화면에는 이전 데이터가 남음. 로그인 화면으로 이동해 구독을 끊은 뒤 호출
 
-## prefetchQuery
+## query
 
-- 데이터를 미리 받아 캐시에 저장. 결과를 반환하지 않고 에러도 던지지 않음
+- 데이터를 받아 캐시에 저장하고 결과를 반환. 실패하면 에러를 던짐
 - 쓰는 때
   - 링크에 마우스를 올렸을 때 다음 화면 데이터
   - 페이지네이션의 다음 페이지
   - 모달을 열기 전
+- 캐시가 fresh면 요청하지 않음. `staleTime`이 기본값 `0`이면 마우스를 올릴 때마다, 이동한 화면에서도 다시 요청
+- v5.102부터 사용 가능. 그 전에는 `prefetchQuery`
+  - `prefetchQuery`, `fetchQuery`, `ensureQueryData`는 다음 메이저 버전에서 제거 예정
 
 ```tsx
+import { noop } from '@tanstack/react-query'
+
+// 미리 받기는 실패해도 되므로 에러를 삼킴
 <Link
   to={`/posts/${id}`}
-  onMouseEnter={() => queryClient.prefetchQuery(postQueries.detail(id))}
+  onMouseEnter={() => {
+    queryClient.query({ ...postQueries.detail(id), staleTime: 60_000 }).catch(noop)
+  }}
 />
 ```
 
@@ -132,4 +142,4 @@ await queryClient.cancelQueries({ queryKey: postQueries.detail(id).queryKey })
 | removeQueries가 리렌더하지 않는 이유 | [https://github.com/TanStack/query/discussions/3399](https://github.com/TanStack/query/discussions/3399) |
 | 활성 쿼리를 removeQueries로 지워도 리렌더 시 재조회 | [https://github.com/TanStack/query/discussions/3169](https://github.com/TanStack/query/discussions/3169) |
 | resetQueries가 비활성 쿼리를 재조회에서 거르는 소스 | [https://github.com/TanStack/query/blob/main/packages/query-core/src/queryClient.ts](https://github.com/TanStack/query/blob/main/packages/query-core/src/queryClient.ts) |
-| prefetchQuery를 부르는 시점 | [https://tanstack.com/query/latest/docs/framework/react/guides/prefetching](https://tanstack.com/query/latest/docs/framework/react/guides/prefetching) |
+| 미리 받기의 시점과 query 사용법 | [https://tanstack.com/query/latest/docs/framework/react/guides/prefetching](https://tanstack.com/query/latest/docs/framework/react/guides/prefetching) |

@@ -8,7 +8,7 @@
 - [초기화 버튼](#초기화-버튼)
 - [staleTime 은 어떻게 두나](#staletime-은-어떻게-두나)
 - [UX 관점](#ux-관점)
-- [참고](#참고)
+- [참고자료](#참고자료)
 
 > TanStack Query 공식 FAQ: [React Query FAQs](https://tkdodo.eu/blog/react-query-fa-qs) / [Query Invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation)
 
@@ -131,11 +131,11 @@ const SearchBox = () => {
 
 - 요청 횟수와 속도는 같음
 - `enabled: false`인 쿼리
-  - `refetch()`: `enabled`를 무시하고 요청함
-  - `resetQueries`: 비활성 쿼리라 요청하지 않지만 데이터는 비움
+  - `refetch()`는 `enabled`를 무시하고 요청함
+  - `resetQueries`는 비활성 쿼리라 요청하지 않지만 데이터는 비움
 - 로딩 표시는 화면이 보는 상태값에 따름. `isFetching` 기준이면 `refetch`로도 로딩 표시됨
-  - `isPending`: 데이터 없음. 첫 로드 판정용
-  - `isFetching`: 요청 실행 중. 데이터를 둔 채 재조회 표시용
+  - `isPending`은 데이터가 없는 상태라 첫 로드 판정에 사용
+  - `isFetching`은 요청 실행 중인 상태라 데이터를 둔 채 재조회 표시에 사용
 
 ## 초기화 버튼
 
@@ -176,15 +176,18 @@ const handleReset = () => {
 
 목록처럼 여러 사용자가 함께 고치는 데이터는 1번이 자연스럽다.
 
-## 참고
+## 참고자료
 
-- [Best practice to execute the query when query key has not changed · Discussion #3396](https://github.com/TanStack/query/discussions/3396) — 분기 형태의 근거
-- [How can i make the search button work with react query? · Discussion #4555](https://github.com/TanStack/query/discussions/4555)
-- [Disabling/Pausing Queries | TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/disabling-queries)
-- [React Query FAQs — TkDodo](https://tkdodo.eu/blog/react-query-fa-qs)
-- [Practical React Query — TkDodo](https://tkdodo.eu/blog/practical-react-query)
-- [React Query as a State Manager — TkDodo](https://tkdodo.eu/blog/react-query-as-a-state-manager)
-- [Render Optimizations | TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations)
-- [Important Defaults | TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)
-- [Visibility of System Status — NN/g](https://www.nngroup.com/articles/visibility-system-status/)
-- [isPending과 isFetching의 용도 | TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/background-fetching-indicators)
+| TITLE | URL |
+| --- | --- |
+| 조건이 같을 때만 refetch하는 분기의 근거 | [https://github.com/TanStack/query/discussions/3396](https://github.com/TanStack/query/discussions/3396) |
+| 조회 버튼과 쿼리를 연결하는 방법 | [https://github.com/TanStack/query/discussions/4555](https://github.com/TanStack/query/discussions/4555) |
+| enabled false로 두고 refetch만 부르는 방식의 단점 | [https://tanstack.com/query/latest/docs/framework/react/guides/disabling-queries](https://tanstack.com/query/latest/docs/framework/react/guides/disabling-queries) |
+| refetch는 같은 파라미터 재요청 용도 | [https://tkdodo.eu/blog/react-query-fa-qs](https://tkdodo.eu/blog/react-query-fa-qs) |
+| 쿼리 키와 staleTime 실무 기준 | [https://tkdodo.eu/blog/practical-react-query](https://tkdodo.eu/blog/practical-react-query) |
+| fresh 데이터는 요청 없이 캐시에서 나오는 동작 | [https://tkdodo.eu/blog/react-query-as-a-state-manager](https://tkdodo.eu/blog/react-query-as-a-state-manager) |
+| 읽은 값만 추적해 리렌더하는 동작 | [https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations](https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations) |
+| staleTime 기본값과 자동 재조회 계기 | [https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults) |
+| 클릭에 피드백이 필요한 이유 | [https://www.nngroup.com/articles/visibility-system-status/](https://www.nngroup.com/articles/visibility-system-status/) |
+| isPending과 isFetching의 용도 | [https://tanstack.com/query/latest/docs/framework/react/guides/background-fetching-indicators](https://tanstack.com/query/latest/docs/framework/react/guides/background-fetching-indicators) |
+| resetQueries가 비활성 쿼리를 재조회에서 거르는 소스 | [https://github.com/TanStack/query/blob/main/packages/query-core/src/queryClient.ts](https://github.com/TanStack/query/blob/main/packages/query-core/src/queryClient.ts) |
