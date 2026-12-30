@@ -4,6 +4,7 @@
 - [자동 트리거](자동트리거.md)
 - [작성 방법](작성방법.md)
 - [배포](배포.md)
+- [firebase-security-rules-auditor](firebase-security-rules-auditor.md)
 - [grill-me](grill-me.md)
 - [gstack](gstack.md)
 - [Superpowers](superpowers.md)
