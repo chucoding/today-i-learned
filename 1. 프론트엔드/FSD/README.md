@@ -80,8 +80,8 @@ FSD 공식 문서상 App 레이어는 **앱 전역 문제(app-wide matters)** �
 App에서 `useQuery`를 직접 많이 쓰기보다, **쿼리 정의( queryOptions )는 entities/features/pages의 api·model에 두고**, App에서는 **조율만** 하는 편이 낫다.
 
 - 예: `entities/user/api/user.queries.ts`에 `meQuery()`(queryOptions) 정의.
-- App의 `routes`·`bootstrap`에서는 `queryClient.prefetchQuery(meQuery())` 또는 `ensureQueryData(meQuery())`만 호출.
-- TanStack Query는 queryOptions로 queryKey·queryFn을 한 곳에 두고, `useQuery`와 `prefetchQuery` 등에서 동일 옵션 재사용을 권장한다.
+- App의 `routes`·`bootstrap`에서는 `queryClient.query(meQuery())`만 호출. 캐시가 있으면 그대로 쓰려면 `staleTime: 'static'`을 함께 지정.
+- TanStack Query는 queryOptions로 queryKey·queryFn을 한 곳에 두고, `useQuery`와 `queryClient.query` 등에서 동일 옵션 재사용을 권장한다.
 
 이렇게 하면 ownership은 entity/feature/page에 남고, App은 조립(orchestration)만 담당하게 된다.
 

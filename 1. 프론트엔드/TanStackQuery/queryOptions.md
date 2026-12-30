@@ -22,13 +22,13 @@ export const userQueries = {
 }
 
 useQuery(userQueries.detail(id)) // 클라이언트 컴포넌트
-queryClient.prefetchQuery(userQueries.detail(id)) // 서버 컴포넌트
+await queryClient.query(userQueries.detail(id)).catch(noop) // 서버 컴포넌트에서 프리페치
 ```
 
 ## 왜 쓰는가
 
 - `queryFn`이 쓰는 값은 `queryKey`에도 있어야 하므로 둘을 떨어뜨리지 않음
-- `useQuery`만 감싼 커스텀 훅은 컴포넌트와 훅 안에서만 호출 가능. 옵션 객체는 `prefetchQuery` 같은 함수 호출에도 사용
+- `useQuery`만 감싼 커스텀 훅은 컴포넌트와 훅 안에서만 호출 가능. 옵션 객체는 [`queryClient.query`](./useQueryClient.md#query) 같은 함수 호출에도 사용
 - `getQueryData(userQueries.detail(id).queryKey)`의 반환 타입까지 추론
 
 ## 파일을 묶는 단위

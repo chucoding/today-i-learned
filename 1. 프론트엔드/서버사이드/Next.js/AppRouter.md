@@ -590,17 +590,20 @@ export const productKeys = {
 
 ```tsx
 // app/products/page.tsx (서버 컴포넌트)
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { dehydrate, HydrationBoundary, noop } from '@tanstack/react-query';
 import { getQueryClient } from '@/app/get-query-client';
 
 export default async function ProductsPage({ searchParams }) {
   const filter = await searchParams;
   const queryClient = getQueryClient();
 
-  await queryClient.prefetchQuery({
-    queryKey: productKeys.list(filter),
-    queryFn: () => getProducts(filter),
-  });
+  // 실패해도 화면은 그리고, 클라이언트의 useQuery가 다시 요청
+  await queryClient
+    .query({
+      queryKey: productKeys.list(filter),
+      queryFn: () => getProducts(filter),
+    })
+    .catch(noop);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
@@ -614,7 +617,7 @@ export default async function ProductsPage({ searchParams }) {
 
 - `QueryClient`를 모듈 최상단에서 `new`로 만들면 **서버에서 요청 간 캐시가 공유되어 다른 사용자 데이터가 섞임**
 - `staleTime: 0`이면 hydration 직후 곧바로 refetch가 발생해 SSR 이점이 사라짐
-- `prefetchQuery`의 `queryFn`과 클라이언트의 `queryFn`이 **같은 키**를 써야 hydration이 맞물림
+- 서버의 `query`와 클라이언트의 `useQuery`가 **같은 키**를 써야 hydration이 맞물림
 - `getProducts`는 `server-only` 모듈이라 키만 공유. 클라이언트의 `queryFn`은 `/api/products`를 호출
 
 ---
