@@ -1,6 +1,6 @@
 # gstack
 
-Y Combinator의 CEO인 Garry Tan의 오픈소스 시스템으로, Claude Code를 20명의 전문가로 구성된 가상 엔지니어링 팀으로 전환
+Y Combinator의 CEO인 Garry Tan의 오픈소스 시스템으로, Claude Code를 역할별 전문가로 구성된 가상 엔지니어링 팀으로 전환
 
 > [gstack github](https://github.com/garrytan/gstack)
 
@@ -30,7 +30,7 @@ Y Combinator의 CEO인 Garry Tan의 오픈소스 시스템으로, Claude Code를
 
 ### 역할
 
-코드를 작성하기 전에 6가지 필수 질문으로 제품을 재구성하여 모든 프로젝트를 시작(사용자의 프레임에 반박하고, 전제에 이의를 제기하며, 구현 대안을 생성함.)
+코드를 작성하기 전에 목표와 제품 단계에 맞는 질문으로 제품을 재구성하여 프로젝트를 시작(사용자의 프레임에 반박하고, 전제에 이의를 제기하며, 구현 대안을 생성함.)
 
 ### 동작 방식
 
@@ -100,7 +100,7 @@ git clone --branch stable --single-branch --depth 1 https://github.com/garrytan/
 - 설치 시 `~/.claude/settings.json`에 훅 두 개 등록
   - 디스크나 홈 폴더를 통째로 지우는 명령을 막는 훅
   - 중단된 세션 기록을 정리하는 훅
-- 로그인 필요한 화면을 gstack 브라우저로 다룰 때는 `browser` 팩의 `/setup-browser-cookies`로 쿠키 주입 선행
+- 로그인 필요한 화면을 gstack 브라우저로 다룰 때는 `/setup-browser-cookies`로 쿠키 주입 선행. `/browse`와 함께 기본 설치에 없어 `~/.claude/skills/gstack/setup --add-include browse,setup-browser-cookies`로 추가
 
 ## 제거
 
@@ -111,12 +111,12 @@ git clone --branch stable --single-branch --depth 1 https://github.com/garrytan/
 스킬, 심볼릭 링크, 전역 상태(`~/.gstack/`), browse 데몬까지 처리하지만 아래는 직접 확인 필요
 
 - `~/.claude/CLAUDE.md`, 프로젝트 `AGENTS.md` — `## gstack`, `## Skill routing` 섹션
-- `~/.claude/settings.json` — 수동 제거 시 `timeline-stop-hook` 항목이 남음
+- `~/.claude/settings.json` — 수동 제거 시 `skills/gstack` 경로를 가리키는 훅 항목이 남음
 - `~/Library/Caches/ms-playwright/` — 다른 도구와 공유하므로 남겨둠
 
 한 번에 처리하려면 Claude Code에 아래 프롬프트 사용
 
-> gstack을 제거해줘. `~/.claude/skills/gstack/bin/gstack-uninstall` 실행 후, `~/.claude/CLAUDE.md`와 프로젝트 AGENTS.md에서 gstack 관련 섹션을 지우고, `~/.claude/settings.json`에 timeline-stop-hook 항목이 남아 있으면 함께 제거해줘.
+> gstack을 제거해줘. `~/.claude/skills/gstack/bin/gstack-uninstall` 실행 후, `~/.claude/CLAUDE.md`와 프로젝트 AGENTS.md에서 gstack 관련 섹션을 지우고, `~/.claude/settings.json`에 `skills/gstack` 경로를 가리키는 훅이 남아 있으면 함께 제거해줘.
 
 ### 실제 제거 기록
 
