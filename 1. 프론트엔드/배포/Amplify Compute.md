@@ -21,12 +21,10 @@ Amplify SSR 실행 환경의 응답 크기 한도
 ## 한도가 생기는 구조
 
 - 응답을 흘려보내지 못하고 한 번에 돌려주는 환경
-  - Amplify는 Next.js streaming을 지원하지 않는 기능으로 명시함.
-    - AWS: Amplify support for Next.js의 Unsupported features 목록.
+  - Amplify는 [Next.js streaming을 지원하지 않는 기능으로 명시](https://docs.aws.amazon.com/amplify/hosting/userguide/ssr-amplify-support.html)함.
   - 응답 전체를 모아 돌려주므로 크기 상한이 생기는 것으로 추정. AWS가 이유를 설명한 문서는 없음.
-- Lambda 동기 호출의 버퍼 응답 한도(요청, 응답 각 6MB)와 비슷한 크기
+- [Lambda 동기 호출의 버퍼 응답 한도](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)(요청, 응답 각 6MB)와 비슷한 크기
   - Amplify가 내부 구현을 Lambda라고 밝히지는 않았으므로 비교로만 볼 것.
-  - AWS: Lambda quotas의 Invocation payload 행.
 - 대비: 직접 운영하는 상주 서버(EC2의 Tomcat 등)는 관리형 플랫폼이 정한 응답 크기 상한을 따르지 않음. 상한은 운영자가 서버와 프록시 설정으로 정함.
 
 ## 한도를 넘는 응답의 선택지
