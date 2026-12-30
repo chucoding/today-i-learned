@@ -16,7 +16,7 @@ Amplify SSR 실행 환경의 응답 크기 한도
 
 > "Currently, the maximum response size that Amplify supports for Next.js 12 and later apps using the Web Compute platform is 5.72 MB. Responses over that limit return 504 errors with no content to clients."
 >
-> 출처: [Troubleshooting server-side rendered applications - AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/latest/userguide/troubleshooting-SSR.html)
+> 출처: [Troubleshooting server-side rendered applications - AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/hosting/userguide/troubleshooting-SSR.html)
 
 ## 한도가 생기는 구조
 
@@ -40,6 +40,6 @@ Amplify SSR 실행 환경의 응답 크기 한도
 
 | TITLE | URL |
 |---|---|
-| Amplify SSR 응답 5.72MB 한도 | [https://docs.aws.amazon.com/amplify/latest/userguide/troubleshooting-SSR.html](https://docs.aws.amazon.com/amplify/latest/userguide/troubleshooting-SSR.html) |
-| Amplify의 Next.js streaming 미지원 | [https://docs.aws.amazon.com/amplify/latest/userguide/ssr-amplify-support.html](https://docs.aws.amazon.com/amplify/latest/userguide/ssr-amplify-support.html) |
+| Amplify SSR 응답 5.72MB 한도 | [https://docs.aws.amazon.com/amplify/hosting/userguide/troubleshooting-SSR.html](https://docs.aws.amazon.com/amplify/hosting/userguide/troubleshooting-SSR.html) |
+| Amplify의 Next.js streaming 미지원 | [https://docs.aws.amazon.com/amplify/hosting/userguide/ssr-amplify-support.html](https://docs.aws.amazon.com/amplify/hosting/userguide/ssr-amplify-support.html) |
 | Lambda 동기 호출 6MB 페이로드 | [https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
