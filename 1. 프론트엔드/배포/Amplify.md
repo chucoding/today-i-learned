@@ -20,14 +20,13 @@
 
 - 도메인 관리 기능 내장
   - 도메인 연결용 CloudFront를 따로 구성하지 않고 Amplify로 대신함.
-  - [인증서 발급과 Route 53 레코드 등록](https://docs.aws.amazon.com/amplify/latest/userguide/to-add-a-custom-domain-managed-by-amazon-route-53.html)까지 Amplify가 처리.
-- 프리뷰 기능 자동 제공
-  - [PR을 열면 프리뷰 환경에 자동 배포](https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html)되어 머지 전에 화면 확인 가능.
+  - Route 53 도메인을 콘솔에서 바로 연결하고 [인증서도 Amplify가 기본 발급](https://docs.aws.amazon.com/amplify/hosting/userguide/to-add-a-custom-domain-managed-by-amazon-route-53.html).
+- PR 프리뷰 기능 제공
+  - [콘솔에서 브랜치별로 프리뷰를 켜 두면](https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html) PR마다 별도 URL로 자동 배포되어 머지 전에 화면 확인 가능.
 
 ## 단점
 
 - 도메인 삭제 시 Route 53의 중복된 레코드까지 함께 삭제될 위험
-  - AWS: Route 53 도메인을 제거하면 Amplify가 호스팅 영역에 만든 DNS 레코드도 삭제함.
   - 삭제 전에 호스팅 영역에서 같은 이름의 레코드를 다른 서비스가 쓰는지 확인 필요.
 
 ## 빌드 설정 파일명은 amplify.yml 고정
@@ -127,21 +126,22 @@ BUILD_TARGET=storybook 같은 환경변수를 지정하여 amplify.yml이 다음
 aws amplify update-branch --app-id <app-id> --branch-name <branch> --environment-variables KEY=VALUE
 ```
 
-# 모노레포 구성
+## 모노레포 구성
 
-> 모노 리포지토리 빌드 설정 구성 : [AWS Amplify 호스팅](https://docs.aws.amazon.com/ko_kr/amplify/latest/userguide/monorepo-configuration.html)
+> 모노 리포지토리 빌드 설정 구성 : [AWS Amplify 호스팅](https://docs.aws.amazon.com/ko_kr/amplify/hosting/userguide/monorepo-configuration.html)
 
 - 호스팅 > 환경변수 : `AMPLIFY_MONOREPO_APP_ROOT` 추가
 
 
-# 참고자료
+## 참고자료
 
 | TITLE | URL |
 |---|---|
-| PR 프리뷰 자동 배포 | [https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html](https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html) |
-| Route 53 도메인 연결과 삭제 시 레코드 처리 | [https://docs.aws.amazon.com/amplify/latest/userguide/to-add-a-custom-domain-managed-by-amazon-route-53.html](https://docs.aws.amazon.com/amplify/latest/userguide/to-add-a-custom-domain-managed-by-amazon-route-53.html) |
-| 환경 변수 설정 | [https://docs.aws.amazon.com/ko_kr/amplify/latest/userguide/environment-variables.html](https://docs.aws.amazon.com/ko_kr/amplify/latest/userguide/environment-variables.html) |
-| 빌드 설정 구성 (amplify.yml 파일명 근거) | [https://docs.aws.amazon.com/amplify/latest/userguide/build-settings.html](https://docs.aws.amazon.com/amplify/latest/userguide/build-settings.html) |
+| PR 프리뷰 자동 배포 | [https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html](https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html) |
+| Route 53 도메인 연결과 인증서 발급 | [https://docs.aws.amazon.com/amplify/hosting/userguide/to-add-a-custom-domain-managed-by-amazon-route-53.html](https://docs.aws.amazon.com/amplify/hosting/userguide/to-add-a-custom-domain-managed-by-amazon-route-53.html) |
+| 브랜치별 환경변수 재정의 | [https://docs.aws.amazon.com/ko_kr/amplify/hosting/userguide/environment-variables.html](https://docs.aws.amazon.com/ko_kr/amplify/hosting/userguide/environment-variables.html) |
+| 빌드 설정 구성 (amplify.yml 파일명 근거) | [https://docs.aws.amazon.com/amplify/hosting/userguide/build-settings.html](https://docs.aws.amazon.com/amplify/hosting/userguide/build-settings.html) |
 | RFC 9512 — application/yaml 미디어 타입 | [https://www.rfc-editor.org/rfc/rfc9512.html](https://www.rfc-editor.org/rfc/rfc9512.html) |
-| AWS 빌드 설정 예제 | [https://docs.aws.amazon.com/amplify/latest/userguide/yml-specification-syntax.html](https://docs.aws.amazon.com/amplify/latest/userguide/yml-specification-syntax.html) |
-| Storybook 배포 가이드 | [https://storybook.js.org/docs/sharing/publish-storybook](https://storybook.js.org/docs/sharing/publish-storybook) |
+| amplify.yml의 phases, artifacts, cache 구조 | [https://docs.aws.amazon.com/amplify/hosting/userguide/yml-specification-syntax.html](https://docs.aws.amazon.com/amplify/hosting/userguide/yml-specification-syntax.html) |
+| 스토리북 정적 빌드와 배포 | [https://storybook.js.org/docs/sharing/publish-storybook](https://storybook.js.org/docs/sharing/publish-storybook) |
+| 모노레포 앱 루트 환경변수 | [https://docs.aws.amazon.com/ko_kr/amplify/hosting/userguide/monorepo-configuration.html](https://docs.aws.amazon.com/ko_kr/amplify/hosting/userguide/monorepo-configuration.html) |
