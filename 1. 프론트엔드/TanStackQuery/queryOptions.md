@@ -39,7 +39,8 @@ queryClient.prefetchQuery(userQueries.detail(id)) // 서버 컴포넌트
 | 엔드포인트별 | `get-user.ts`, `update-user.ts` | 관련 코드는 모이지만 엔드포인트 수만큼 파일 증가 |
 | 기능별 | `features/user/queries.ts` | 수정과 삭제 범위가 한곳. 파일 수도 적음 |
 
-- 프로젝트가 커질수록 [기능별 묶기](https://tkdodo.eu/blog/effective-react-query-keys)가 유리
+- 기능이 늘어날수록 한곳만 고치면 되는 기능별 묶기가 유리
+- 쿼리 키도 전역 파일에 모으지 않고 [기능 폴더의 쿼리 옆에](https://tkdodo.eu/blog/effective-react-query-keys) 둠
 
 ## Next.js의 use client 경계
 

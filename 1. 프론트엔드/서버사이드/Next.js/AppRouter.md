@@ -615,6 +615,7 @@ export default async function ProductsPage({ searchParams }) {
 - `QueryClient`를 모듈 최상단에서 `new`로 만들면 **서버에서 요청 간 캐시가 공유되어 다른 사용자 데이터가 섞임**
 - `staleTime: 0`이면 hydration 직후 곧바로 refetch가 발생해 SSR 이점이 사라짐
 - `prefetchQuery`의 `queryFn`과 클라이언트의 `queryFn`이 **같은 키**를 써야 hydration이 맞물림
+- `getProducts`는 `server-only` 모듈이라 키만 공유. 클라이언트의 `queryFn`은 `/api/products`를 호출
 
 ---
 

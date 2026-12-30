@@ -70,7 +70,7 @@ export const useDeletePost = () => {
   return useMutation({
     mutationFn: deletePost,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: postKeys.list._def })
+      queryClient.invalidateQueries({ queryKey: postQueries.lists() })
     },
   })
 }

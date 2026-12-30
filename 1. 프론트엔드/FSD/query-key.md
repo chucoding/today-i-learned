@@ -1,5 +1,9 @@
 # 쿼리 키는 어디에 두나
 
+- [세 가지 배치](#세-가지-배치)
+- [같이 지킬 것](#같이-지킬-것)
+- [v2.1 Pages First를 적용하면](#v21-pages-first를-적용하면)
+
 > [FSD 공식 - Usage with TanStack Query](https://feature-sliced.design/docs/guides/tech/with-react-query)
 
 쿼리 키는 **`api` 세그먼트**에 둔다. 슬라이스는 **그 데이터를 소유한 곳**이다.
@@ -14,7 +18,7 @@
 
 ## 같이 지킬 것
 
-- 키와 쿼리는 `queryOptions` 팩토리 하나에 묶는다 (`entities/post/api/post.query.ts`)
+- 키와 쿼리는 [`queryOptions`](../TanStackQuery/queryOptions.md) 팩토리 하나에 묶는다 (`entities/post/api/post.query.ts`)
   ```ts
   export const POST_QUERIES = {
     all: () => ['posts'],
