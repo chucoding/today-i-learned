@@ -582,12 +582,10 @@ export function getQueryClient() {
 
 ```ts
 // entities/product/api/productKeys.ts
-import { createQueryKeys } from '@lukemorales/query-key-factory';
-
-export const productKeys = createQueryKeys('product', {
-  list: (filter: ProductFilter) => ({ queryKey: [filter] }),
-  detail: (id: string) => ({ queryKey: [id] }),
-});
+export const productKeys = {
+  list: (filter: ProductFilter) => ['product', 'list', filter] as const,
+  detail: (id: string) => ['product', 'detail', id] as const,
+};
 ```
 
 ```tsx
@@ -600,7 +598,7 @@ export default async function ProductsPage({ searchParams }) {
   const queryClient = getQueryClient();
 
   await queryClient.prefetchQuery({
-    ...productKeys.list(filter),
+    queryKey: productKeys.list(filter),
     queryFn: () => getProducts(filter),
   });
 

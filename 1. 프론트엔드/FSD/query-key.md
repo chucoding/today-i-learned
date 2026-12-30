@@ -30,9 +30,3 @@
 - 한 페이지에서만 쓰는 쿼리 → `pages/{page}/api/`
 - 2곳 이상에서 같은 도메인 데이터를 쓸 때 → `entities/{entity}/api/`로 올린다
 - entities 레이어가 없으면 → `shared/api/` (비즈니스 로직은 넣지 않음)
-
-## createQueryKeys를 쓸 때
-
-- 배치는 같다. 도메인별 `createQueryKeys('post', …)` 파일을 위 `api` 세그먼트에 둔다
-- `mergeQueryKeys`로 합치는 파일만 `shared/api`에 둔다
-- 공식 가이드는 `queryOptions` 기준이라 이 부분은 원칙을 적용한 해석이다 ([Query Key Factory](../TanStackQuery/Query%20Key%20Factory.md))
