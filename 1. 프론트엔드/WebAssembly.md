@@ -31,16 +31,16 @@
 ```js
 const { instance } = await WebAssembly.instantiateStreaming(
   fetch('/app.wasm'),
-  importObject, // Wasm에서 호출할 JS 함수 모음
+  importObject, // Wasm에 넘길 JS 함수, 메모리 등
 );
 ```
 
-- 서버가 `Content-Type: application/wasm`으로 응답해야 동작. 다르면 `TypeError` 발생.
+- 서버가 [`Content-Type: application/wasm`으로 응답해야 동작](https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static). 다르면 `TypeError` 발생.
 
 ## 압축 전송
 
 - `.wasm`도 JS처럼 Brotli나 Gzip으로 압축해 전송. 응답의 `Content-Encoding` 헤더로 확인.
-- CDN 자동 압축에는 크기 상한이 있을 수 있음. 넘는 파일은 빌드 때 미리 압축해 올림.
+- CDN 자동 압축에는 크기 상한이 있을 수 있음. 넘는 파일은 빌드 때 미리 압축해 올리고, 압축 방식에 맞는 `Content-Encoding`(`br`, `gzip`)으로 응답.
   - CloudFront: 1,000바이트에서 10,000,000바이트 사이의 파일만 자동 압축.
 
 ## 캐시
@@ -51,7 +51,7 @@ const { instance } = await WebAssembly.instantiateStreaming(
 | 코드 캐시 | 컴파일된 기계어 | 컴파일 |
 
 - 파일명에 해시를 붙이고 `max-age`를 길게 설정. 내용이 같으면 URL도 같아 두 캐시를 모두 재사용.
-- Chrome의 코드 캐시는 [스트리밍 API로 불러온 128KB 이상 파일](https://v8.dev/blog/wasm-code-caching)에만 적용.
+- Chrome의 코드 캐시는 [스트리밍 API로 불러온 128KB 이상 파일](https://v8.dev/blog/wasm-code-caching)에만 적용. 크기 기준은 2019년 글 기준.
 
 ## 참고자료
 
